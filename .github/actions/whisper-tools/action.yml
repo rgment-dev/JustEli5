@@ -7,6 +7,12 @@ description: >-
 runs:
   using: composite
   steps:
+    # What is built here runs on other machines: off, ggml stops at AVX2. Left alone on ARM, where off also drops dotprod.
+    - name: One processor floor on x86-64
+      if: runner.arch == 'X64'
+      shell: bash
+      run: echo "GGML_NATIVE=OFF" >> "$GITHUB_ENV"
+
     - name: libclang on Linux
       if: runner.os == 'Linux'
       shell: bash
