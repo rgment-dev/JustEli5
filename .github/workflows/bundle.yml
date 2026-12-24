@@ -79,6 +79,8 @@ jobs:
           workspaces: |
             .
             apps/mc-gui/src-tauri
+          # whisper-rs-sys does not rebuild when these change, so they have to change the key.
+          env-vars: GGML_
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: ./.github/actions/frontend
 
@@ -138,6 +140,8 @@ jobs:
           workspaces: |
             .
             apps/mc-gui/src-tauri
+          # whisper-rs-sys does not rebuild when these change, so they have to change the key.
+          env-vars: GGML_
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - uses: ./.github/actions/frontend
 

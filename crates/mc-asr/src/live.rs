@@ -90,8 +90,7 @@ fn count_drop(
     ch: &str,
     ms: f64,
 ) {
-    counters.dropped.fetch_add(1, Ordering::Relaxed);
-    counters.dropped_ms.fetch_add(ms as u64, Ordering::Relaxed);
+    counters.add_dropped(ms);
     let _ = events.send(LiveAsrEvent::Dropped {
         ch: ch.to_string(),
         ms,
@@ -108,6 +107,13 @@ struct Counters {
     segments: AtomicU64,
     dropped: AtomicU64,
     dropped_ms: AtomicU64,
+}
+
+impl Counters {
+    fn add_dropped(&self, ms: f64) {
+        self.dropped.fetch_add(1, Ordering::Relaxed);
+        self.dropped_ms.fetch_add(ms as u64, Ordering::Relaxed);
+    }
 }
 
 pub struct LiveAsr {
@@ -335,7 +341,8 @@ impl LiveAsr {
                     };
                     let length_ms = millis(work.audio.len() as u64);
                     let Some(running) = engine.as_mut() else {
-                        count_drop(&worker_counters, &worker_events, &channel_name, length_ms);
+                        // No event: it would replace the error on screen, which already says why.
+                        worker_counters.add_dropped(length_ms);
                         continue;
                     };
                     let ctx = TranscribeCtx {

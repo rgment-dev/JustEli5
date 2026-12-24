@@ -211,18 +211,19 @@ fn an_engine_that_fails_to_load_is_reported_and_nothing_crashes() {
     let deadline = Instant::now() + Duration::from_secs(5);
     let mut errors = Vec::new();
     while errors.is_empty() && Instant::now() < deadline {
-        errors.extend(
-            live.poll()
-                .into_iter()
-                .filter(|e| matches!(e, LiveAsrEvent::Error { .. })),
-        );
+        errors.extend(live.poll());
         std::thread::sleep(Duration::from_millis(5));
     }
     assert!(
         matches!(&errors[0], LiveAsrEvent::Error { ch, message } if ch == "mic" && message.contains("no model"))
     );
-    let (summary, _) = live.stop(Duration::from_secs(2));
+    let (summary, rest) = live.stop(Duration::from_secs(2));
     assert_eq!(summary.segments, 0);
+    assert_eq!(summary.dropped_utterances, 1);
+    assert!(
+        errors[1..].is_empty() && rest.is_empty(),
+        "nothing may replace the reason on screen"
+    );
 }
 
 #[test]
