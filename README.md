@@ -9,8 +9,8 @@
 **Local first. No accounts. No telemetry. Nothing is published without your confirmation.**
 
 <p>
-  <a href="https://github.com/rgdevment/JustEli5/releases">
-    <img src="https://img.shields.io/github/v/release/rgdevment/JustEli5?include_prereleases&style=flat-square&label=Latest&color=0078D4" alt="Latest Release"/>
+  <a href="https://github.com/rgment-dev/JustEli5/releases">
+    <img src="https://img.shields.io/github/v/release/rgment-dev/JustEli5?include_prereleases&style=flat-square&label=Latest&color=0078D4" alt="Latest Release"/>
   </a>
   <img src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square" alt="Platform: Windows"/>
   <img src="https://img.shields.io/badge/Platform-macOS-000000?style=flat-square&logo=apple" alt="Platform: macOS"/>
@@ -72,7 +72,7 @@ JustEli5 joins two sources instead of trusting one: the platform's captions for 
 
 ### Install
 
-Download the installer for your system from [Releases](https://github.com/rgdevment/JustEli5/releases):
+Download the installer for your system from [Releases](https://github.com/rgment-dev/JustEli5/releases):
 
 - **Windows** — `justeli5-installer-<version>-windows-x86_64.exe`. Installs for your user, without administrator rights, with a desktop and Start menu shortcut. It brings its own `eli5` command with Whisper: no Rust or compiler needed.
 - **macOS** — the `.dmg`, for Macs with Apple Silicon. Grant Accessibility (to read the captions), Microphone and Screen & System Audio Recording (to record the meeting audio) when asked; the setup wizard and `eli5 doctor` show which ones are still missing.
@@ -228,7 +228,7 @@ Same idea, same terms: free, open source, no ads, no telemetry, everything local
 
 - **[Tisty](https://www.tisty.app/)** — Notes, documents and tasks kept as plain files on your own disk, readable without the application. Where JustEli5 leaves your minutes.
 - **[CoPanda](https://www.copanda.app/)** — A local-first clipboard manager that keeps a searchable history and ignores what comes from a password manager.
-- **[LinkUnbound](https://github.com/rgdevment/LinkUnbound)** — Choose which browser opens every link, with rules per site, per app and per browser profile.
+- **[LinkUnbound](https://github.com/rgment-dev/LinkUnbound)** — Choose which browser opens every link, with rules per site, per app and per browser profile.
 
 ---
 
