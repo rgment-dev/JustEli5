@@ -14,11 +14,13 @@ jobs:
     name: Check CLA signature
     permissions:
       actions: write
+      contents: read
       pull-requests: write
-    uses: rgdevment/cla-signatures/.github/workflows/cla.yml@0b313d465bc0edf42dc592d5f782434e108564f3 # v1.0.0
+    uses: rgment-dev/cla-signatures/.github/workflows/cla.yml@a5ff1418ee2fd0c22348538513a1c6d3e1a31519
     with:
       project: justeli5
-      document-url: https://github.com/rgdevment/JustEli5/blob/main/CLA.md
+      document-url: https://github.com/rgment-dev/JustEli5/blob/main/CLA.md
+      document-path: CLA.md
       not-signed-message: >-
         Thanks for the pull request. JustEli5 is released under the AGPL-3.0 and offered under
         separate commercial terms, which requires a signature from whoever opened it and every
