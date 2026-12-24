@@ -410,20 +410,9 @@ fn punctuation_is_exactly_what_normalize_text_strips() {
     );
 }
 
-/// Code points where Rust's `char::to_lowercase` (Unicode 17 in toolchain 1.97)
-/// differs from Python 3.13's `lower()` (UCD 15.1). They were added after 15.1,
-/// so Python keeps them unchanged while Rust lowercases them. None can occur in
-/// a speaker alias.
-fn known_lower_diffs() -> BTreeSet<u32> {
-    let mut set: BTreeSet<u32> = [
-        0x1C89, 0xA7CB, 0xA7CC, 0xA7CE, 0xA7D2, 0xA7D4, 0xA7DA, 0xA7DC,
-    ]
-    .into_iter()
-    .collect();
-    set.extend(0x10D50..=0x10D65);
-    set.extend(0x16EA0..=0x16EB8);
-    set
-}
+/// The first letter added after UCD 15.1, the tables of Python 3.13. Each stable Rust may lowercase newer letters, which
+/// Python leaves as they are; none can occur in a speaker alias.
+const FIRST_NEWER_LETTER: u32 = 0x1C89;
 
 /// Code points where `caseless::default_case_fold_str` (Unicode 16) differs
 /// from Python 3.13's `casefold()` (UCD 15.1). Every one was added in Unicode
@@ -478,14 +467,11 @@ fn unicode_case_matches_python_except_known_tables() {
         }
     }
 
-    let known_lower = known_lower_diffs();
-    assert_eq!(known_lower.len(), 55, "lower list must have 55 points");
-    assert_eq!(
-        lower_diffs,
-        known_lower,
-        "lower differences changed.\n  got:      {}\n  expected: {}",
-        fmt_cps(&lower_diffs),
-        fmt_cps(&known_lower)
+    lower_diffs.retain(|cp| *cp < FIRST_NEWER_LETTER || py_lower.contains_key(cp));
+    assert!(
+        lower_diffs.is_empty(),
+        "lower differs below U+1C89 or on letters Python lowercases: {}",
+        fmt_cps(&lower_diffs)
     );
 
     let known_fold: BTreeSet<u32> = KNOWN_CASEFOLD_DIFFS.into_iter().collect();
@@ -495,9 +481,9 @@ fn unicode_case_matches_python_except_known_tables() {
         "casefold list must have 27 distinct points"
     );
     assert!(
-        known_fold
-            .iter()
-            .all(|&cp| cp >= 0x1C89 && char::from_u32(cp).is_some_and(|c| !c.is_ascii())),
+        known_fold.iter().all(
+            |&cp| cp >= FIRST_NEWER_LETTER && char::from_u32(cp).is_some_and(|c| !c.is_ascii())
+        ),
         "known casefold points must be non-ASCII and >= U+1C89"
     );
     assert_eq!(

@@ -8,7 +8,6 @@ pub fn run(ctx: &Ctx<'_>, io: &mut Io<'_>) -> Result<u8, CliError> {
     let ["models"] = ctx
         .args
         .positional
-        .as_slice()
         .iter()
         .map(String::as_str)
         .collect::<Vec<_>>()[..]

@@ -184,7 +184,7 @@ fn overlap(a: (f64, f64), b: (f64, f64)) -> f64 {
 }
 
 fn ratio(numerator: usize, denominator: usize) -> Option<f64> {
-    (denominator > 0).then(|| numerator as f64 / denominator as f64)
+    (denominator > 0).then_some(numerator as f64 / denominator as f64)
 }
 
 /// Term counts of a token list, one slot per glossary term.
