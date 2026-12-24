@@ -8,9 +8,10 @@ time on it, since much is still moving.
 
 JustEli5 is released under the AGPL-3.0 and offered under separate
 [commercial terms](docs/COMMERCIAL.md). That model needs the right to license
-every contribution the same way, so merging code requires signing the
+every contribution the same way, so merging any change requires signing the
 [Contributor License Agreement](CLA.md). You keep the copyright on your work.
-A bot asks for the signature on your first pull request; you sign once.
+A bot asks for the signature on your first pull request; you sign once, unless
+a later version of the CLA needs a new signature.
 
 ## Development setup
 
