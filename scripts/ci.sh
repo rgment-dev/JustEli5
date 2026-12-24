@@ -11,7 +11,7 @@ cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --features mc-cli/whisper -- -D warnings
 # Resolves the GPU feature wiring without needing the CUDA or Vulkan SDK.
 cargo tree -p mc-cli --features mc-cli/cuda,mc-cli/vulkan -e features >/dev/null
-cargo test --workspace --features mc-cli/whisper
+cargo test --workspace --no-fail-fast --features mc-cli/whisper
 
 # Native adapters only compile on their own OS; check them from here when the
 # cross targets are installed (rustup target add <target>).

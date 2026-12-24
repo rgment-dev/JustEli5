@@ -1,12 +1,11 @@
 //! Python text semantics the reconciler depends on, reproduced exactly.
 //!
 //! Known gap: `str::to_lowercase` follows the Unicode version of the Rust
-//! toolchain (17 in 1.97) while the original Python app (3.13) uses UCD 15.1, so 55
-//! code points added in Unicode 16/17 (U+1C89, U+A7CB, U+A7CC, U+A7CE, U+A7D2,
-//! U+A7D4, U+A7DA, U+A7DC, U+10D50..U+10D65, U+16EA0..U+16EB8) lowercase in Rust
-//! but not in Python; `caseless` (Unicode 16) differs in 27 more for casefold.
-//! None can occur in a speaker alias; `tests/units.rs` pins the exact sets so a
-//! toolchain upgrade that changes them fails loudly.
+//! toolchain while the original Python app (3.13) uses UCD 15.1, so letters
+//! added since, from U+1C89 on, lowercase in Rust but not in Python; `caseless`
+//! (Unicode 16) differs in 27 of them for casefold. None can occur in a speaker
+//! alias; `tests/vectors.rs` fails on a difference below U+1C89 or on a letter
+//! Python lowercases, and pins the exact set for casefold.
 //!
 //! Rust's standard library differs from Python in small ways that would change
 //! reconciliation decisions: `str.split()` / `re \s` treat U+001C..U+001F as
