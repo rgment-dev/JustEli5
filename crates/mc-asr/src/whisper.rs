@@ -56,6 +56,23 @@ fn engine_error(what: &str, error: impl std::fmt::Display) -> AsrError {
     AsrError::Engine(format!("whisper: {what}: {error}"))
 }
 
+fn processor_has_avx2() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    return std::arch::is_x86_feature_detected!("avx2");
+    #[cfg(not(target_arch = "x86_64"))]
+    false
+}
+
+/// Without this check the process dies on an illegal instruction, with no message.
+fn runs_here(built_for_avx2: bool, processor_has_avx2: bool) -> Result<(), AsrError> {
+    if built_for_avx2 && !processor_has_avx2 {
+        return Err(AsrError::Engine(
+            "Whisper cannot transcribe on this computer: its processor has no AVX2".to_string(),
+        ));
+    }
+    Ok(())
+}
+
 impl WhisperAsr {
     pub fn load(
         model_path: &Path,
@@ -71,6 +88,7 @@ impl WhisperAsr {
         }
         // whisper.cpp prints a lot to stderr; this keeps `--json` output tidy.
         whisper_rs::install_logging_hooks();
+        runs_here(whisper_rs::SystemInfo::default().avx2, processor_has_avx2())?;
         let path = model_path
             .to_str()
             .ok_or_else(|| AsrError::Input("model path is not valid UTF-8".to_string()))?;
@@ -219,5 +237,22 @@ impl Transcriber for WhisperAsr {
         }
         let (segments, dropped) = apply(segments, &self.opts.filter);
         Ok(Recognized { segments, dropped })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_processor_the_build_cannot_run_on_is_refused() {
+        let refused = runs_here(true, false).unwrap_err();
+        assert!(
+            matches!(&refused, AsrError::Engine(m) if m.contains("AVX2")),
+            "{refused}"
+        );
+        assert!(runs_here(true, true).is_ok());
+        assert!(runs_here(false, false).is_ok());
+        assert!(runs_here(false, true).is_ok());
     }
 }
