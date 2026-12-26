@@ -228,7 +228,7 @@ Same idea, same terms: free, open source, no ads, no telemetry, everything local
 
 - **[Tisty](https://www.tisty.app/)** — Notes, documents and tasks kept as plain files on your own disk, readable without the application. Where JustEli5 leaves your minutes.
 - **[CoPanda](https://www.copanda.app/)** — A local-first clipboard manager that keeps a searchable history and ignores what comes from a password manager.
-- **[LinkUnbound](https://github.com/rgment-dev/LinkUnbound)** — Choose which browser opens every link, with rules per site, per app and per browser profile.
+- **[TaBear](https://github.com/rgment-dev/Tabear)** — Choose which browser opens every link, with rules per site, per app and per browser profile.
 
 ---
 
