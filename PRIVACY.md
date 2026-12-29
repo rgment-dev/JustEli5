@@ -1,6 +1,6 @@
 # Privacy policy
 
-**Last updated:** October 23, 2026
+**Last updated:** December 29, 2026
 
 > [!WARNING]
 > JustEli5 is in development and not ready for use. This page describes what
@@ -49,4 +49,4 @@ Nothing else: no analytics, no crash reporting, no cookies.
 
 ## Contact
 
-<github@apirest.cl>
+<rgment@tisty.app>
